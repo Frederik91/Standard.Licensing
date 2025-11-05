@@ -48,9 +48,9 @@ namespace Standard.Licensing.Tests
             publicKey = keyPair.ToPublicKeyString();
         }
 
-        private static DateTime ConvertToRfc1123(DateTime dateTime)
+        private static DateTimeOffset ConvertToRfc1123(DateTimeOffset dateTime)
         {
-            return DateTime.ParseExact(
+            return DateTimeOffset.ParseExact(
                 dateTime.ToUniversalTime().ToString("r", CultureInfo.InvariantCulture)
                 , "r", CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal);
         }
@@ -74,7 +74,7 @@ namespace Standard.Licensing.Tests
             Assert.That(license.Quantity, Is.EqualTo(0));
             Assert.That(license.ProductFeatures, Is.Null);
             Assert.That(license.Customer, Is.Null);
-            Assert.That(license.Expiration, Is.EqualTo(ConvertToRfc1123(DateTime.MaxValue)));
+            Assert.That(license.Expiration, Is.EqualTo(ConvertToRfc1123(DateTimeOffset.MaxValue)));
 
             // verify signature
             Assert.That(license.VerifySignature(publicKey), Is.True);
@@ -86,7 +86,7 @@ namespace Standard.Licensing.Tests
             var licenseId = Guid.NewGuid();
             var customerName = "Max Mustermann";
             var customerEmail = "max@mustermann.tld";
-            var expirationDate = DateTime.Now.AddYears(1);
+            var expirationDate = DateTimeOffset.Now.AddYears(1);
             var productFeatures = new Dictionary<string, string>
                                       {
                                           {"Sales Module", "yes"},
@@ -131,7 +131,7 @@ namespace Standard.Licensing.Tests
             var licenseId = Guid.NewGuid();
             var customerName = "Max Mustermann";
             var customerEmail = "max@mustermann.tld";
-            var expirationDate = DateTime.Now.AddYears(1);
+            var expirationDate = DateTimeOffset.Now.AddYears(1);
             var productFeatures = new Dictionary<string, string>
                                       {
                                           {"Sales Module", "yes"},

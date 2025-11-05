@@ -71,7 +71,7 @@ namespace Standard.Licensing
         /// </summary>
         /// <param name="date">The expiration date of the <see cref="License"/>.</param>
         /// <returns>The <see cref="ILicenseBuilder"/>.</returns>
-        public ILicenseBuilder ExpiresAt(DateTime date)
+        public ILicenseBuilder ExpiresAt(DateTimeOffset date)
         {
             license.Expiration = date.ToUniversalTime();
             return this;

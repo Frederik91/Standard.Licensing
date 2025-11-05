@@ -169,15 +169,17 @@ namespace Standard.Licensing
         /// Use this property to set the expiration date for a trial license
         /// or the expiration of support & subscription updates for a standard license.
         /// </summary>
-        public DateTime Expiration
+        public DateTimeOffset Expiration
         {
             get
             {
-                return
-                    DateTime.ParseExact(
-                        GetTag("Expiration") ??
-                        DateTime.MaxValue.ToUniversalTime().ToString("r", CultureInfo.InvariantCulture)
-                        , "r", CultureInfo.InvariantCulture, DateTimeStyles.AssumeUniversal);
+                var expirationString = GetTag("Expiration") ??
+                    DateTimeOffset.MaxValue.ToUniversalTime().ToString("r", CultureInfo.InvariantCulture);
+                return DateTimeOffset.ParseExact(
+                    expirationString,
+                    "r",
+                    CultureInfo.InvariantCulture,
+                    DateTimeStyles.AssumeUniversal);
             }
             set { if (!IsSigned) SetTag("Expiration", value.ToUniversalTime().ToString("r", CultureInfo.InvariantCulture)); }
         }

@@ -52,7 +52,7 @@ namespace Standard.Licensing
         /// </summary>
         /// <param name="date">The expiration date of the <see cref="License"/>.</param>
         /// <returns>The <see cref="ILicenseBuilder"/>.</returns>
-        ILicenseBuilder ExpiresAt(DateTime date);
+        ILicenseBuilder ExpiresAt(DateTimeOffset date);
 
         /// <summary>
         /// Sets the maximum utilization of the <see cref="License"/>.
