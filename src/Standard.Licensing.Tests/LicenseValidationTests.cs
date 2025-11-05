@@ -151,7 +151,7 @@ namespace Standard.Licensing.Tests
 
             var validationResults = license
                 .Validate()
-                .ExpirationDate(systemDateTime: new DateTime(1900, 1, 2, 0, 0, 0, DateTimeKind.Utc))
+                .ExpirationDate(systemDateTime: new DateTimeOffset(1900, 1, 2, 0, 0, 0, TimeSpan.Zero))
                 .AssertValidLicense().ToList();
 
             Assert.That(validationResults, Is.Not.Null);

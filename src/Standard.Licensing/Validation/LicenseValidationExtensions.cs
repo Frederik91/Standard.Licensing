@@ -53,16 +53,16 @@ namespace Standard.Licensing.Validation
         /// <returns>An instance of <see cref="IStartValidationChain"/>.</returns>
         public static IValidationChain ExpirationDate(this IStartValidationChain validationChain)
         {
-            return ExpirationDate(validationChain, DateTime.Now);
+            return ExpirationDate(validationChain, DateTimeOffset.Now);
         }
 
         /// <summary>
         /// Validates if the license has been expired.
         /// </summary>
         /// <param name="validationChain">The current <see cref="IStartValidationChain"/>.</param>
-        /// <param name="systemDateTime">The System DateTime to compare to, default is DateTime.Now. Can be changed to NTP / other internet API times.</param>
+        /// <param name="systemDateTime">The System DateTime to compare to, default is DateTimeOffset.Now. Can be changed to NTP / other internet API times.</param>
         /// <returns>An instance of <see cref="IStartValidationChain"/>.</returns>
-        public static IValidationChain ExpirationDate(this IStartValidationChain validationChain, DateTime systemDateTime)
+        public static IValidationChain ExpirationDate(this IStartValidationChain validationChain, DateTimeOffset systemDateTime)
         {
             var validationChainBuilder = (validationChain as ValidationChainBuilder);
             var validator = validationChainBuilder.StartValidatorChain();
